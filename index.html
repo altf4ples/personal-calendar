@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <title>DAYLIGHT — личный кабинет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">d.</span><span>daylight<small>YOUR PERSONAL SPACE</small></span></a>
+      <div class="side-label">РАБОЧИЙ СТОЛ</div>
+      <a class="nav active" href="#overview">▦ <span>Обзор</span></a>
+      <a class="nav" href="#calendar">▣ <span>Календарь</span></a>
+      <a class="nav" href="#habits">◉ <span>Привычки</span></a>
+      <a class="nav" href="#news">⌁ <span>Новости</span></a>
+      <div class="sidebar-bottom"><div class="weather-icon">☀</div><div><b>Твой день начинается здесь</b><small>Маленькие шаги складываются в большое.</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow" id="today-label">ЛИЧНОЕ ПРОСТРАНСТВО</div><h1>Твой день, твой ритм<span class="accent">.</span></h1></div><div class="top-actions"><span class="live-dot">Личный кабинет</span><button class="avatar" id="profile-open" aria-label="Открыть профиль">U</button></div></header>
+      <section class="welcome panel" id="overview">
+        <div class="welcome-copy"><div class="eyebrow light">СРЕДА • ТВОЯ ТОЧКА ОТСЧЁТА</div><h2 id="welcome-title">Хороший день начинается<br>с одного шага.</h2><p id="welcome-sub">Настрой пространство под себя — и возвращайся к важному.</p><button class="primary-btn" id="edit-profile">Настроить профиль <span>↗</span></button></div>
+        <div class="welcome-art"><div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-caption">MAKE SPACE<br>FOR WHAT MATTERS</div></div>
+        <div class="welcome-date"><span id="hero-day">09</span><div><b id="hero-month">ДЕКАБРЯ</b><small id="hero-weekday">СРЕДА</small></div></div>
+      </section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">✳</div><div class="stat-label">ВОЗРАСТ</div><div class="stat-value" id="age-value">—</div><div class="stat-foot" id="zodiac-value">Добавь дату рождения</div></article>
+        <article class="stat-card"><div class="stat-icon orange">♧</div><div class="stat-label">ПРИВЫЧКИ СЕГОДНЯ</div><div class="stat-value"><span id="habit-done">0</span><small> / <span id="habit-total">0</span></small></div><div class="progress"><i id="habit-progress"></i></div></article>
+        <article class="stat-card"><div class="stat-icon green">✦</div><div class="stat-label">СЕРИЯ ДНЕЙ</div><div class="stat-value" id="streak-value">0 <small>дней</small></div><div class="stat-foot">По всем привычкам</div></article>
+      </section>
+      <section class="content-grid">
+        <article class="tile calendar-tile" id="calendar">
+          <div class="tile-head"><div><div class="eyebrow">ПЛАНИРОВАНИЕ</div><h3>Календарь</h3></div><div class="month-controls"><button id="prev-month" aria-label="Предыдущий месяц">‹</button><b id="month-title"></b><button id="next-month" aria-label="Следующий месяц">›</button></div></div>
+          <div class="calendar-week"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div><div class="calendar-days" id="calendar-days"></div>
+          <div class="selected-day"><span class="selected-dot"></span><span id="selected-date-label">Выбранный день</span><button id="today-btn">Сегодня</button></div>
+        </article>
+        <article class="tile habits-tile" id="habits">
+          <div class="tile-head"><div><div class="eyebrow">МАЛЕНЬКИЕ ПОБЕДЫ</div><h3>Мои привычки</h3></div><span class="soft-pill" id="habit-day-label">Сегодня</span></div>
+          <div class="habit-list" id="habit-list"></div>
+          <form id="habit-form" class="add-habit"><input id="habit-input" maxlength="48" placeholder="Например, 10 минут чтения" aria-label="Новая привычка"><button aria-label="Добавить привычку">+</button></form>
+          <div class="tile-foot">Отметки сохраняются отдельно для каждого дня.</div>
+        </article>
+      </section>
+      <section class="content-grid lower-grid">
+        <article class="tile astro-tile">
+          <div class="tile-head"><div><div class="eyebrow">НАСТРОЙ ДНЯ</div><h3>Установка дня</h3></div><span class="sparkle">✧</span></div>
+          <div class="quote-mark">“</div><p class="daily-quote" id="daily-quote">Выбери одно важное дело и удели ему внимание.</p><div class="tile-foot">Развлекательный элемент для вдохновения · <span id="quote-date"></span></div>
+        </article>
+        <article class="tile horoscope-tile">
+          <div class="tile-head"><div><div class="eyebrow">ЗВЁЗДНЫЙ ОРИЕНТИР</div><h3>Гороскоп</h3></div><span class="zodiac-icon">☾</span></div>
+          <div class="horoscope-body"><div class="zodiac-big" id="zodiac-symbol">✧</div><div><b id="horoscope-sign">Добавь дату рождения</b><p id="horoscope-text">Выбери день в календаре, чтобы открыть развлекательный прогноз.</p></div></div>
+          <button class="text-btn" id="open-horoscope">Открыть прогноз <span>→</span></button>
+          <div class="tile-foot">Не является предсказанием или рекомендацией.</div>
+        </article>
+        <article class="tile play-tile">
+          <div class="tile-head"><div><div class="eyebrow">ПАУЗА ДЛЯ СЕБЯ</div><h3>Минутка игры</h3></div><span class="play-icon">✳</span></div>
+          <div class="game-row"><div class="game-symbol tarot-symbol">✧</div><div class="game-copy"><b>Карта дня</b><small id="tarot-result">Карта появится после нажатия.</small></div><button class="round-btn" id="draw-tarot" aria-label="Вытянуть карту">↗</button></div>
+          <div class="game-row"><div class="game-symbol dice-symbol">⚄</div><div class="game-copy"><b>Бросок кубика</b><small id="dice-result">Нажми, чтобы бросить.</small></div><button class="round-btn" id="roll-dice" aria-label="Бросить кубик">↗</button></div>
+          <div class="tile-foot">Таро и кубик — только развлечение. Карта фиксируется на день, кубик можно бросать повторно.</div>
+        </article>
+      </section>
+      <section class="tile news-tile" id="news">
+        <div class="tile-head news-heading"><div><div class="eyebrow">МИР В ФОКУСЕ</div><h3>Новости для тебя</h3><p class="muted">Подборка меняется вместе с твоими интересами.</p></div><div class="news-actions"><span class="source-status" id="news-status">Подключаем источники…</span><button class="outline-btn" id="refresh-news">Обновить ↻</button></div></div>
+        <div class="news-toolbar"><div class="interest-tags" id="interest-tags"></div><div class="news-tools"><button class="text-btn" id="edit-interests">Настроить интересы <span>↗</span></button><button class="text-btn reset-btn" id="reset-adaptation">Сбросить адаптацию ↺</button></div></div>
+        <div class="news-list" id="news-list"><div class="loading-state"><span class="loader"></span>Загружаем реальные новости…</div></div>
+        <div class="adaptation-note" id="adaptation-note">Ранжирование учитывает интересы профиля и твои реакции на новости.</div>
+      </section>
+      <footer>DAYLIGHT <span>·</span> Твоё пространство, которое растёт вместе с тобой.</footer>
+    </main>
+  </div>
+  <dialog id="profile-dialog" class="modal"><form method="dialog" id="profile-form"><div class="modal-head"><div><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><h3>Твой профиль</h3></div><button class="close-btn" value="cancel">×</button></div><label>Как тебя называть<input id="name-input" maxlength="32" placeholder="Имя"></label><label>Дата рождения<input id="birth-input" type="date" required></label><div class="field-error" id="birth-error"></div><fieldset><legend>Что тебе интересно?</legend><div class="choice-grid" id="profile-interests"></div></fieldset><button class="primary-btn full" id="save-profile" value="save">Сохранить профиль</button></form></dialog>
+  <dialog id="horoscope-dialog" class="modal"><form method="dialog"><div class="modal-head"><div><div class="eyebrow">РАЗВЛЕКАТЕЛЬНЫЙ ПРОГНОЗ</div><h3>Гороскоп на выбранный день</h3></div><button class="close-btn">×</button></div><div class="horoscope-modal-content" id="horoscope-modal-content"></div><button class="primary-btn full">Понятно</button></form></dialog>
+  <dialog id="tarot-dialog" class="modal tarot-modal"><form method="dialog"><div class="modal-head"><div><div class="eyebrow">КАРТА ДНЯ</div><h3>Твой символический ориентир</h3></div><button class="close-btn">×</button></div><div class="tarot-card" id="tarot-card"><div class="tarot-card-inner"><span>✧</span><b id="tarot-name">—</b><small>DAYLIGHT · TAROT</small></div></div><p id="tarot-meaning" class="modal-description"></p><p class="tile-foot">Развлекательная интерпретация, не предсказание.</p><button class="primary-btn full">Закрыть</button></form></dialog>
+  <script src="app.js"></script>
+</body></html>
